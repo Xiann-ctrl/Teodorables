@@ -1,0 +1,1227 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teodorables</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fff7ef;
+      --surface: rgba(255, 255, 255, 0.94);
+      --accent: #ff8c2c;
+      --accent-dark: #d55f00;
+      --text: #191919;
+      --muted: #6c4c22;
+      --border: rgba(255, 140, 44, 0.22);
+      --shadow: rgba(255, 140, 44, 0.16);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 16% 12%, rgba(255, 140, 44, 0.20), transparent 10%),
+                  radial-gradient(circle at 84% 10%, rgba(255, 140, 44, 0.16), transparent 6%),
+                  linear-gradient(180deg, #fff8f0 0%, #fff1e2 40%, #ffe4c3 100%);
+      color: var(--text);
+      font-family: Inter, system-ui, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+    .page {
+      width: min(100%, 1120px);
+      position: relative;
+      background: var(--surface);
+      border-radius: 36px;
+      border: 1px solid var(--border);
+      box-shadow: 0 38px 120px var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+    .page::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.32), transparent 18%),
+                  radial-gradient(circle at 82% 22%, rgba(255, 255, 255, 0.24), transparent 16%),
+                  repeating-linear-gradient(45deg, rgba(255, 140, 44, 0.06) 0, rgba(255, 140, 44, 0.06) 2px, transparent 2px, transparent 28px);
+      opacity: 0.88;
+      animation: pageDrift 18s linear infinite;
+    }
+    header {
+      position: relative;
+      padding: 44px 44px 32px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(6px);
+    }
+    .top-nav {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+    .top-nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.95rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 140, 44, 0.14);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .top-nav a:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 140, 44, 0.14);
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .hero-copy {
+      text-align: left;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 140, 44, 0.18);
+      color: var(--accent-dark);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+    .hero-copy h1 {
+      margin: 0;
+      font-size: clamp(3rem, 5vw, 5rem);
+      line-height: 0.95;
+      color: var(--accent);
+      text-shadow: 0 0 22px rgba(255, 140, 44, 0.22);
+    }
+    .hero-copy p.lead {
+      margin: 26px 0 0;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.85;
+    }
+    .hero-copy .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+    .hero-card {
+      position: relative;
+      padding: 32px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(255, 140, 44, 0.18);
+      box-shadow: 0 28px 72px rgba(255, 140, 44, 0.1);
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.48), transparent 60%);
+      pointer-events: none;
+    }
+    .hero-card h2 {
+      margin: 0 0 14px;
+      font-size: 1.5rem;
+      color: var(--text);
+    }
+    .hero-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 26px;
+    }
+    .stat-chip {
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: rgba(255, 140, 44, 0.1);
+      border: 1px solid rgba(255, 140, 44, 0.16);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+    }
+    .stat-chip strong {
+      display: block;
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      color: var(--accent-dark);
+    }
+    .page-content {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      padding: 32px 40px 44px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 30px;
+      box-shadow: 0 20px 42px var(--shadow);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      right: -12px;
+      bottom: -12px;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle, rgba(255, 140, 44, 0.14), transparent 55%);
+      pointer-events: none;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 140, 44, 0.4);
+      box-shadow: 0 30px 86px rgba(255, 140, 44, 0.18);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.4rem;
+      color: var(--text);
+    }
+    .card p,
+    .card li {
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .card ul {
+      margin: 18px 0 0;
+      padding-left: 20px;
+      color: var(--text);
+    }
+    .card ul li {
+      margin-bottom: 10px;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .card ul li:hover {
+      transform: translateX(5px);
+      color: var(--accent);
+    }
+    .side-card {
+      display: grid;
+      gap: 18px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px;
+    }
+    .side-card h2 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+    .side-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .flag-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .flag-tile {
+      padding: 14px 12px;
+      border-radius: 16px;
+      background: rgba(255, 140, 44, 0.12);
+      color: var(--text);
+      font-weight: 700;
+      text-align: center;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .flag-tile:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 140, 44, 0.2);
+    }
+    .button {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 30px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), #ffd08a);
+      color: #111;
+      box-shadow: 0 24px 56px rgba(255, 140, 44, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 30px 68px rgba(255, 140, 44, 0.3);
+    }
+    .button.secondary {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(255, 140, 44, 0.18);
+      color: var(--text);
+    }
+    .button.secondary:hover {
+      background: rgba(255, 255, 255, 1);
+    }
+    .button {
+      border: none;
+      cursor: pointer;
+      font: inherit;
+    }
+    .game-card {
+      grid-column: 1 / -1;
+    }
+    .game-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .game-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 140, 44, 0.14);
+      color: var(--accent-dark);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .game-shell {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 140, 44, 0.16);
+      background: linear-gradient(180deg, rgba(255, 248, 240, 0.96), rgba(255, 239, 220, 0.94));
+    }
+    .game-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .game-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--text);
+      font-weight: 700;
+      box-shadow: inset 0 0 0 1px rgba(255, 140, 44, 0.14);
+    }
+    .game-area {
+      position: relative;
+      height: 240px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #bfe9ff 0%, #dff7ff 42%, #f8fde8 100%);
+      border: 1px solid rgba(255, 140, 44, 0.16);
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+    .game-ground {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 56px;
+      background: linear-gradient(180deg, #f5d89f 0%, #e2b96f 100%);
+      border-top: 3px solid rgba(129, 83, 26, 0.2);
+    }
+    .game-area::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 0 80%, rgba(255, 255, 255, 0.28) 100%);
+      pointer-events: none;
+    }
+    .cloud {
+      position: absolute;
+      top: 34px;
+      width: 70px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 28px 0 0 rgba(255, 255, 255, 0.95), 14px -12px 0 rgba(255, 255, 255, 0.95);
+      opacity: 0.88;
+      animation: cloudFloat 14s linear infinite;
+    }
+    .cloud-two {
+      top: 84px;
+      left: 44%;
+      animation-duration: 18s;
+      opacity: 0.72;
+    }
+    .dino {
+      position: absolute;
+      left: 68px;
+      bottom: 10px;
+      z-index: 3;
+      user-select: none;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.16));
+      image-rendering: pixelated;
+      transform-origin: bottom center;
+    }
+    .dino svg {
+      width: 74px;
+      height: 74px;
+      display: block;
+      transition: transform 0.12s ease;
+    }
+    .dino .hat {
+      fill: #2b1a0d;
+    }
+    .dino .shirt {
+      fill: #8b2f2f;
+    }
+    .dino .pants {
+      fill: #2f4f6f;
+    }
+    .dino .boots {
+      fill: #3f2415;
+    }
+    .dino .skin {
+      fill: #f2c08d;
+    }
+    .dino .bandana {
+      fill: #c93b3b;
+    }
+    .dino.crouching svg {
+      transform: scale(1, 0.72) translateY(10px);
+    }
+    .obstacle-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+    .obstacle {
+      position: absolute;
+      bottom: 18px;
+      width: 24px;
+      height: 56px;
+      background: linear-gradient(180deg, #2d7a3a 0%, #1e5128 100%);
+      border-radius: 8px 8px 4px 4px;
+      box-shadow: inset 0 -6px 0 rgba(255, 255, 255, 0.16), inset 8px 0 0 rgba(255, 255, 255, 0.1);
+      image-rendering: pixelated;
+      transform-origin: bottom center;
+    }
+    .obstacle::before,
+    .obstacle::after {
+      content: "";
+      position: absolute;
+      background: inherit;
+      border-radius: 6px;
+    }
+    .obstacle::before {
+      width: 10px;
+      height: 26px;
+      left: -10px;
+      top: 12px;
+    }
+    .obstacle::after {
+      width: 10px;
+      height: 24px;
+      right: -10px;
+      top: 16px;
+    }
+    .bird {
+      position: absolute;
+      width: 28px;
+      height: 18px;
+      bottom: 118px;
+      background: linear-gradient(90deg, #3b2b1f 0%, #5d4226 100%);
+      border-radius: 999px;
+      box-shadow: inset 0 -4px 0 rgba(255, 255, 255, 0.16);
+      image-rendering: pixelated;
+      z-index: 2;
+    }
+    .bird::before,
+    .bird::after {
+      content: "";
+      position: absolute;
+      background: inherit;
+      border-radius: 999px;
+    }
+    .bird::before {
+      width: 12px;
+      height: 10px;
+      left: -10px;
+      top: 3px;
+      transform: rotate(-20deg);
+    }
+    .bird::after {
+      width: 7px;
+      height: 7px;
+      right: -8px;
+      top: 6px;
+      background: #2f2519;
+    }
+    .game-area.night {
+      background: linear-gradient(180deg, #08111f 0%, #17304d 45%, #2e3f62 100%);
+    }
+    .game-area.night .game-ground {
+      background: linear-gradient(180deg, #4b3b2d 0%, #2e2518 100%);
+    }
+    .game-area.night::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.9) 0 2px, transparent 3px),
+                  radial-gradient(circle at 70% 28%, rgba(255, 255, 255, 0.9) 0 1.5px, transparent 2.5px),
+                  radial-gradient(circle at 40% 32%, rgba(255, 255, 255, 0.84) 0 2px, transparent 3px),
+                  radial-gradient(circle at 80% 16%, rgba(255, 255, 255, 0.82) 0 1.6px, transparent 2.6px);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+    .game-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .memories-section {
+      margin: 0 40px 44px;
+      padding: 30px;
+    }
+    .memories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .memory-card {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 140, 44, 0.18);
+      background: rgba(255, 248, 240, 0.92);
+      box-shadow: 0 14px 32px rgba(255, 140, 44, 0.12);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .memory-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(255, 140, 44, 0.18);
+    }
+    .memory-card img {
+      display: block;
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      background: #ffd8a8;
+    }
+    .memory-caption {
+      padding: 10px 12px 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .memory-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(9, 15, 24, 0.84);
+    }
+    .memory-modal.show {
+      display: flex;
+    }
+    .memory-modal-card {
+      width: min(920px, 100%);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.28);
+    }
+    .memory-modal-image {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      object-fit: cover;
+      background: #f7e1bd;
+    }
+    .memory-modal-info {
+      padding: 24px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+    }
+    .memory-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      border: none;
+      background: rgba(255, 140, 44, 0.16);
+      color: var(--accent-dark);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .memory-modal-title {
+      margin: 16px 0 0;
+      color: var(--accent-dark);
+      font-size: 1.4rem;
+    }
+    .memory-modal-description {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 1rem;
+    }
+    .intro-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at center, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.96));
+      color: #fff;
+      text-align: center;
+      padding: 32px;
+      opacity: 1;
+      pointer-events: auto;
+      overflow: hidden;
+      transition: opacity 0.35s ease;
+    }
+    .intro-screen::before,
+    .intro-screen::after,
+    .intro-cloud {
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      filter: blur(4px);
+      opacity: 0.65;
+      pointer-events: none;
+    }
+    .intro-screen::before {
+      content: "";
+      width: 280px;
+      height: 100px;
+      top: 12%;
+      left: -140px;
+      animation: cloudDrift1 16s linear infinite;
+    }
+    .intro-screen::after {
+      content: "";
+      width: 220px;
+      height: 80px;
+      top: 34%;
+      right: -120px;
+      animation: cloudDrift2 18s linear infinite;
+    }
+    .intro-cloud {
+      width: 180px;
+      height: 70px;
+      bottom: 18%;
+      right: -120px;
+      animation: cloudDrift3 20s linear infinite;
+    }
+    .intro-screen.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .intro-screen.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .intro-screen h2 {
+      margin: 0;
+      font-size: clamp(2.4rem, 8vw, 5rem);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-shadow: 0 0 32px rgba(255, 255, 255, 0.25);
+    }
+    .intro-screen p {
+      margin: 20px auto 0;
+      max-width: 720px;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+    .intro-caption {
+      margin-top: 18px;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.95rem;
+    }
+    @keyframes cloudDrift1 {
+      0% { transform: translateX(0) scale(1); opacity: 0.56; }
+      50% { transform: translateX(130vw) scale(1.06); opacity: 0.72; }
+      100% { transform: translateX(0) scale(1); opacity: 0.56; }
+    }
+    @keyframes cloudDrift2 {
+      0% { transform: translateX(0) scale(0.92); opacity: 0.48; }
+      50% { transform: translateX(-125vw) scale(1.08); opacity: 0.66; }
+      100% { transform: translateX(0) scale(0.92); opacity: 0.48; }
+    }
+    @keyframes cloudDrift3 {
+      0% { transform: translateX(0) scale(0.88); opacity: 0.52; }
+      50% { transform: translateX(-145vw) scale(1.06); opacity: 0.68; }
+      100% { transform: translateX(0) scale(0.88); opacity: 0.52; }
+    }
+    @keyframes pageDrift {
+      0% { transform: translate(0, 0); }
+      50% { transform: translate(10px, -8px); }
+      100% { transform: translate(0, 0); }
+    }
+    @media (max-width: 980px) {
+      body { padding: 20px; }
+      .hero { grid-template-columns: 1fr; }
+      .page-content { grid-template-columns: 1fr; }
+      .top-nav { justify-content: center; }
+      .hero-copy { text-align: center; }
+      .hero-card { margin-top: 0; }
+    }
+    @media (max-width: 720px) {
+      body { padding: 14px; }
+      .page { border-radius: 24px; }
+      header { padding: 32px 24px 26px; }
+      .top-nav a { padding: 10px 14px; }
+      .hero-copy h1 { font-size: clamp(2.4rem, 12vw, 3.6rem); }
+      .hero-copy p.lead, .card p, .side-card p { font-size: 1rem; }
+      .button { width: 100%; min-width: 0; }
+      .flag-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .top-nav, .hero-copy .button-row { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="intro-screen show" id="introScreen">
+    <span class="intro-cloud"></span>
+    <div>
+      <h2 id="introTitle">Welcome to Teodorables</h2>
+      <p id="introBody">A warm international page for ICT learners and classroom leaders, filled with updates, culture, and collaborative spirit.</p>
+      <p class="intro-caption" id="introCaption">Tap anywhere, click, or press any key to enter.</p>
+    </div>
+  </div>
+  <main class="page">
+    <header>
+      <nav class="top-nav">
+        <a href="#about">About</a>
+        <a href="#officers">Officers</a>
+        <a href="#mini-game">Mini Game</a>
+        <a href="#memories">Memories</a>
+      </nav>
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="hero-badge">Website Edition</div>
+          <h1>Teodorables</h1>
+          <p class="lead">A polished Website style site for Perpetualites, Birthday Greetings, Daily Trivias, Daily Fun facts and TeoQuotes.</p>
+          <div class="button-row">
+            <a class="button" href="https://www.facebook.com/profile.php?id=61590672643260">Facebook</a>
+            <a class="button secondary" href="https://www.instagram.com/teodorables_">Instagram</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h2>Classroom Info</h2>
+          <div class="stats-grid">
+            <div class="stat-chip"><strong>7</strong><span>Subjects</span></div>
+            <div class="stat-chip"><strong>45</strong><span>Students</span></div>
+            <div class="stat-chip"><strong>CSS</strong><span>Elective</span></div>
+            <div class="stat-chip"><strong>Mrs. Candy Santos</strong><span>Advisory</span></div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <section class="page-content">
+      <article class="card" id="about">
+        <h2>About Teodorables</h2>
+        <p>Teodorables is a student-centered platform created to keep Perpetualites informed, inspired, and connected. We share daily trivia, fun facts, birthday greetings, TeoQuotes, and important class updates in one organized and easy-to-use website. Our goal is to make every visit both educational and enjoyable while building a stronger sense of community.</p>
+        <p>This site keeps the orange identity and adds polished global details, subtle motion, and readable layouts that make every update feel special.</p>
+      </article>
+      <article class="card" id="officers">
+        <h2>Class Officers</h2>
+        <p>Meet the student leaders driving our classroom community with energy, creativity, and teamwork.</p>
+        <ul>
+          <li>President – Mickeala Louise Guevarra</li>
+          <li>Vice President – Pauleen Claire Malabanan</li>
+          <li>Secretary – Xiana Janine Dichoso</li>
+          <li>Treasurer – Micaela Arpafo</li>
+          <li>Auditor – AJ Alfonso</li>
+          <li>Peace Officer – Jiada Aura Pring</li>
+          <li>Peace Officer – Drake Enzo Cobico</li>
+        </ul>
+      </article>
+      <article class="card game-card" id="mini-game">
+        <div class="game-title-row">
+          <h2>Cowboy Runner</h2>
+          <span class="game-badge">Ride through the prairie</span>
+        </div>
+        <p>Ride as long as you can, rack up points, and restart anytime you lose. Press the space bar, tap the game, or use the arrow key to jump.</p>
+        <div class="game-shell">
+          <div class="game-info">
+            <div class="game-pill">Score: <strong id="gameScore">0</strong></div>
+            <div class="game-pill">Last Score: <strong id="lastScore">0</strong></div>
+            <div class="game-pill">Status: <strong id="gameStatus">Ready</strong></div>
+          </div>
+          <div class="game-area" id="gameArea">
+            <div class="cloud cloud-one"></div>
+            <div class="cloud cloud-two"></div>
+            <div class="dino" id="dino">
+              <svg viewBox="0 0 72 64" aria-hidden="true">
+                <circle cx="36" cy="20" r="10" fill="#f3c58e" />
+                <path d="M24 18 L34 10 L40 10 L50 18 L46 24 L28 24 Z" class="hat" />
+                <path d="M26 24 L46 24 L44 30 L28 30 Z" class="bandana" />
+                <rect x="24" y="30" width="24" height="16" rx="4" class="shirt" />
+                <rect x="20" y="46" width="8" height="8" rx="2" class="boots" />
+                <rect x="40" y="46" width="8" height="8" rx="2" class="boots" />
+                <circle cx="32" cy="20" r="1.2" fill="#2b1a0d" />
+                <circle cx="40" cy="20" r="1.2" fill="#2b1a0d" />
+                <path d="M32 24 Q36 26 40 24" stroke="#8b5a2b" stroke-width="1.5" fill="none" stroke-linecap="round" />
+                <path d="M24 34 L20 30" stroke="#8b5a2b" stroke-width="2" stroke-linecap="round" />
+                <path d="M48 34 L52 30" stroke="#8b5a2b" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="obstacle-layer" id="obstacleLayer"></div>
+            <div class="game-ground"></div>
+          </div>
+          <div class="game-actions">
+            <button class="button game-button" id="gameButton" type="button">Start Game</button>
+            <button class="button secondary game-button" id="restartButton" type="button" style="display:none;">Restart</button>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section class="card memories-section" id="memories">
+      <div class="game-title-row">
+        <h2>Memories</h2>
+        <span class="game-badge">A little gallery of our favorite moments</span>
+      </div>
+      <div class="memories-grid" id="memoriesGrid"></div>
+    </section>
+    <div class="memory-modal" id="memoryModal" aria-hidden="true">
+      <div class="memory-modal-card">
+        <img class="memory-modal-image" id="memoryModalImage" alt="Expanded memory" />
+        <div class="memory-modal-info">
+          <button class="memory-modal-close" id="memoryModalClose" type="button" aria-label="Close memory">×</button>
+          <h3 class="memory-modal-title" id="memoryModalTitle"></h3>
+          <p class="memory-modal-description" id="memoryModalDescription"></p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+    const introScreen = document.getElementById('introScreen');
+    const hideIntro = () => {
+      if (!introScreen.classList.contains('show')) return;
+      introScreen.classList.remove('show');
+      introScreen.classList.add('hide');
+      setTimeout(() => introScreen.style.display = 'none', 400);
+    };
+    introScreen.addEventListener('click', hideIntro);
+    window.addEventListener('keydown', hideIntro, { once: true });
+    window.addEventListener('touchstart', hideIntro, { once: true });
+
+    const gameArea = document.getElementById('gameArea');
+    const dino = document.getElementById('dino');
+    const obstacleLayer = document.getElementById('obstacleLayer');
+    const gameButton = document.getElementById('gameButton');
+    const restartButton = document.getElementById('restartButton');
+    const scoreEl = document.getElementById('gameScore');
+    const lastScoreEl = document.getElementById('lastScore');
+    const statusEl = document.getElementById('gameStatus');
+
+    let gameRunning = false;
+    let gameOver = false;
+    let frameHandle = 0;
+    let lastFrameTime = 0;
+    let dinoBottom = 12;
+    let velocity = 0;
+    let gravity = 0.62;
+    let jumpStrength = 12.2;
+    let score = 0;
+    let obstacleSpawnTimer = 0;
+    let obstacleSpeed = 7.2;
+    let crouching = false;
+    const obstacles = [];
+    const birds = [];
+
+    const setDinoPosition = () => {
+      dino.style.bottom = `${dinoBottom}px`;
+    };
+
+    const updateDinoState = () => {
+      dino.classList.toggle('crouching', crouching);
+    };
+
+    const resetGameState = () => {
+      gameRunning = false;
+      gameOver = false;
+      dinoBottom = 12;
+      velocity = 0;
+      score = 0;
+      obstacleSpawnTimer = 0;
+      obstacleSpeed = 7.2;
+      crouching = false;
+      obstacleLayer.innerHTML = '';
+      obstacles.length = 0;
+      birds.length = 0;
+      gameArea.classList.remove('night');
+      scoreEl.textContent = '0';
+      statusEl.textContent = 'Ready';
+      lastScoreEl.textContent = '0';
+      gameButton.textContent = 'Start Game';
+      gameButton.style.display = 'inline-flex';
+      restartButton.style.display = 'none';
+      updateDinoState();
+      setDinoPosition();
+    };
+
+    const endGame = () => {
+      if (!gameRunning) return;
+      gameRunning = false;
+      gameOver = true;
+      cancelAnimationFrame(frameHandle);
+      statusEl.textContent = 'Game Over';
+      lastScoreEl.textContent = Math.floor(score);
+      gameButton.textContent = 'Play Again';
+      gameButton.style.display = 'inline-flex';
+      restartButton.style.display = 'none';
+    };
+
+    const restartGame = () => {
+      cancelAnimationFrame(frameHandle);
+      resetGameState();
+      startGame();
+    };
+
+    const spawnObstacle = () => {
+      const obstacle = document.createElement('div');
+      obstacle.className = 'obstacle';
+      const startX = gameArea.clientWidth + 18;
+      const width = 18 + Math.floor(Math.random() * 12);
+      const height = 40 + Math.floor(Math.random() * 24);
+      const scale = 0.8 + Math.random() * 0.6;
+      obstacle.style.width = `${width}px`;
+      obstacle.style.height = `${height}px`;
+      obstacle.style.transform = `scale(${scale})`;
+      obstacle.style.left = `${startX}px`;
+      obstacleLayer.appendChild(obstacle);
+      obstacles.push({ el: obstacle, x: startX, width, height, scale });
+    };
+
+    const spawnBird = () => {
+      const bird = document.createElement('div');
+      bird.className = 'bird';
+      const startX = gameArea.clientWidth + 18;
+      const top = Math.random() > 0.5 ? 88 : 124;
+      bird.style.left = `${startX}px`;
+      bird.style.top = `${top}px`;
+      obstacleLayer.appendChild(bird);
+      birds.push({ el: bird, x: startX, y: top });
+    };
+
+    const playJumpSound = () => {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = ctx.createOscillator();
+        const gainNode = ctx.createGain();
+        oscillator.type = 'triangle';
+        oscillator.frequency.setValueAtTime(520, ctx.currentTime);
+        oscillator.frequency.exponentialRampToValueAtTime(700, ctx.currentTime + 0.12);
+        gainNode.gain.setValueAtTime(0.0001, ctx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.05, ctx.currentTime + 0.01);
+        gainNode.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.18);
+        oscillator.connect(gainNode);
+        gainNode.connect(ctx.destination);
+        oscillator.start();
+        oscillator.stop(ctx.currentTime + 0.2);
+        setTimeout(() => ctx.close(), 220);
+      } catch (error) {
+        console.log('Audio unavailable');
+      }
+    };
+
+    const jump = () => {
+      if (!gameRunning) {
+        startGame();
+        return;
+      }
+      if (gameOver) return;
+      if (dinoBottom <= 12) {
+        velocity = jumpStrength;
+        playJumpSound();
+      }
+    };
+
+    const setCrouch = (isCrouched) => {
+      crouching = isCrouched;
+      updateDinoState();
+    };
+
+    const gameLoop = (timestamp) => {
+      if (!gameRunning) return;
+      const delta = timestamp - lastFrameTime || 16.67;
+      lastFrameTime = timestamp;
+      const frameScale = delta / 16.67;
+      const currentSpeed = 7.2 + Math.min(9.8, score / 220);
+
+      velocity -= gravity * frameScale;
+      dinoBottom += velocity * frameScale;
+      if (dinoBottom < 12) {
+        dinoBottom = 12;
+        velocity = 0;
+      }
+      setDinoPosition();
+
+      obstacleSpawnTimer += delta;
+      const obstacleInterval = Math.max(260, 1080 - Math.min(650, score / 2));
+      if (obstacleSpawnTimer > obstacleInterval + Math.random() * 420) {
+        spawnObstacle();
+        obstacleSpawnTimer = 0;
+        if (score > 500 && Math.random() > 0.55) {
+          spawnBird();
+        }
+      }
+
+      for (let index = obstacles.length - 1; index >= 0; index -= 1) {
+        const obstacle = obstacles[index];
+        obstacle.x -= currentSpeed * frameScale;
+        obstacle.el.style.left = `${obstacle.x}px`;
+
+        const dinoRect = dino.getBoundingClientRect();
+        const obstacleRect = obstacle.el.getBoundingClientRect();
+        const hitboxPadding = 8;
+        const smallerObstacleRect = {
+          left: obstacleRect.left + hitboxPadding,
+          right: obstacleRect.right - hitboxPadding,
+          top: obstacleRect.top + 16,
+          bottom: obstacleRect.bottom - 10
+        };
+        const collided = !(dinoRect.right < smallerObstacleRect.left || dinoRect.left > smallerObstacleRect.right || dinoRect.bottom < smallerObstacleRect.top || dinoRect.top > smallerObstacleRect.bottom);
+
+        if (collided) {
+          endGame();
+          break;
+        }
+
+        if (obstacle.x < -40) {
+          obstacle.el.remove();
+          obstacles.splice(index, 1);
+        }
+      }
+
+      for (let index = birds.length - 1; index >= 0; index -= 1) {
+        const bird = birds[index];
+        bird.x -= (currentSpeed + 1.8) * frameScale;
+        bird.el.style.left = `${bird.x}px`;
+
+        const dinoRect = dino.getBoundingClientRect();
+        const birdRect = bird.el.getBoundingClientRect();
+        const collided = !(dinoRect.right < birdRect.left || dinoRect.left > birdRect.right || dinoRect.bottom < birdRect.top || dinoRect.top > birdRect.bottom);
+
+        if (collided) {
+          endGame();
+          break;
+        }
+
+        if (bird.x < -40) {
+          bird.el.remove();
+          birds.splice(index, 1);
+        }
+      }
+
+      if (score >= 500 && !gameArea.classList.contains('night')) {
+        gameArea.classList.add('night');
+      } else if (score < 500 && gameArea.classList.contains('night')) {
+        gameArea.classList.remove('night');
+      }
+
+      score += delta / 100;
+      scoreEl.textContent = Math.floor(score);
+      frameHandle = requestAnimationFrame(gameLoop);
+    };
+
+    function startGame() {
+      if (gameRunning) return;
+      gameRunning = true;
+      gameOver = false;
+      lastFrameTime = performance.now();
+      score = 0;
+      obstacleSpawnTimer = 0;
+      obstacleSpeed = 7.2;
+      obstacleLayer.innerHTML = '';
+      obstacles.length = 0;
+      birds.length = 0;
+      dinoBottom = 12;
+      velocity = 0;
+      crouching = false;
+      scoreEl.textContent = '0';
+      statusEl.textContent = 'Running';
+      gameButton.style.display = 'none';
+      restartButton.style.display = 'inline-flex';
+      gameArea.classList.remove('night');
+      updateDinoState();
+      setDinoPosition();
+      frameHandle = requestAnimationFrame(gameLoop);
+    }
+
+    gameButton.addEventListener('click', () => {
+      if (gameOver || !gameRunning) {
+        if (gameOver) {
+          restartGame();
+        } else {
+          startGame();
+          jump();
+        }
+      } else {
+        jump();
+      }
+    });
+
+    restartButton.addEventListener('click', restartGame);
+
+    gameArea.addEventListener('pointerdown', (event) => {
+      event.preventDefault();
+      if (gameOver) {
+        restartGame();
+      } else if (!gameRunning) {
+        startGame();
+        jump();
+      } else {
+        jump();
+      }
+    });
+
+    window.addEventListener('keydown', (event) => {
+      if (event.code === 'Space' || event.code === 'ArrowUp' || event.code === 'KeyW') {
+        event.preventDefault();
+        if (gameOver) {
+          restartGame();
+        } else {
+          jump();
+        }
+      }
+      if (event.code === 'ArrowDown' || event.code === 'KeyS') {
+        event.preventDefault();
+        if (gameOver) {
+          restartGame();
+        } else {
+          if (!gameRunning) {
+            startGame();
+          }
+          setCrouch(true);
+        }
+      }
+    });
+
+    window.addEventListener('keyup', (event) => {
+      if (event.code === 'ArrowDown' || event.code === 'KeyS') {
+        setCrouch(false);
+      }
+    });
+
+    const memoriesGrid = document.getElementById('memoriesGrid');
+    const memoryModal = document.getElementById('memoryModal');
+    const memoryModalImage = document.getElementById('memoryModalImage');
+    const memoryModalTitle = document.getElementById('memoryModalTitle');
+    const memoryModalDescription = document.getElementById('memoryModalDescription');
+    const memoryModalClose = document.getElementById('memoryModalClose');
+    const palette = [
+      { color1: '#ffb15e', color2: '#ff7a59', accent: '#4d2d1b' },
+      { color1: '#ffd66b', color2: '#ff8c42', accent: '#6b2f00' },
+      { color1: '#6fd3c7', color2: '#2f8f94', accent: '#12353a' },
+      { color1: '#ff9ac4', color2: '#ff5d8f', accent: '#5b1630' },
+      { color1: '#8fd9ff', color2: '#4a7cff', accent: '#143054' },
+      { color1: '#b4ff7a', color2: '#3ea34c', accent: '#184226' }
+    ];
+    // ----- MEMORIES: PUT YOUR PICTURE FILES HERE -----
+    // Each memory below has its own title, image, and description.
+    const memories = [
+      {
+        title: 'First Ever Picture Of Teodorables',
+        image: 'images/teodora.jpg',
+        description: 'Class Picture of Teodora Alonso.',
+      },
+      {
+        title: 'Bondings Of Teodorables',
+        image: 'images/nopic1.jpg',
+        description: 'Moments where Teodorables connected with others.'
+      },
+      {
+        title: 'Achievements Of Teodorables',
+        image: 'images/nopic2.jpg',
+        description: 'Achievements of Teodorables.'
+      },
+      {
+        title: 'Last Day Of Teodorables',
+        image: 'images/nopic3.jpg',
+        description: 'Last Day of teodorables.'
+      }
+    ];
+
+    const openMemoryModal = (memory) => {
+      memoryModalImage.src = memory.image;
+      memoryModalImage.alt = memory.title;
+      memoryModalTitle.textContent = memory.title;
+      memoryModalDescription.textContent = memory.description;
+      memoryModal.classList.add('show');
+      memoryModal.setAttribute('aria-hidden', 'false');
+    };
+
+    const closeMemoryModal = () => {
+      memoryModal.classList.remove('show');
+      memoryModal.setAttribute('aria-hidden', 'true');
+    };
+
+    memoryModalClose.addEventListener('click', closeMemoryModal);
+    memoryModal.addEventListener('click', (event) => {
+      if (event.target === memoryModal) {
+        closeMemoryModal();
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeMemoryModal();
+      }
+    });
+
+    memories.forEach((memory) => {
+      const card = document.createElement('article');
+      card.className = 'memory-card';
+      const imagePath = memory.image || 'images/memory-fallback.svg';
+      card.innerHTML = `<img src="${imagePath}" alt="${memory.title}" onerror="this.onerror=null;this.src='images/memory-fallback.svg';" />
+        <div class="memory-caption">${memory.title}</div>`;
+      card.addEventListener('click', () => openMemoryModal(memory));
+      memoriesGrid.appendChild(card);
+    });
+
+    resetGameState();
+  </script>
+</body>
+</html>
